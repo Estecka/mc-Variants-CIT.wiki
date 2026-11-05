@@ -49,7 +49,7 @@ For elytras, use `"equipment/elytra` and put your textures in the `wings` layer:
 `/assets/<namespace>/textures/entity/equipment/wings/<model-id>.png`  
 
 ### Non-humanoid armors
-This hook works for all items that make use of the `equippable` component: Pet armor, Llama Carpets, Saddles, etc. Look for the matching [assetGen preset](./Asset-Generation#built-in-asset-generator-presets), and put your texures in the folder for the approriate layer(s).
+This hook works for all items that make use of the `equippable` component: Pet armor, Llama Carpets, Saddles, etc. Look for the matching [assetGen preset](./AssetGen-Presets), and put your texures in the folder for the approriate layer(s).
 
 - **[Equipment Layer Types](https://minecraft.wiki/w/Equipment#Equipment_Layer_Types)**: All items that can theoretically be supported by Variants-CIT.
 - **[Equipment History](https://minecraft.wiki/w/Equipment#History)**: What version of Minecraft each layer type was introduced in.

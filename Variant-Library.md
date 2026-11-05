@@ -52,7 +52,7 @@ Hook           | Asset type        | Full path for model ID `<namespace>:<path>`
 **The same Model ID can represent multiple files of different types**, and thus must never specify its type.
 As a rule of thumbs, modules look for models across *all* asset types that are relevant to its hook, and use the lowest-level asset available for a given model ID.
 
-Similarly, for items with multiple textures, the model ID only need to refers to the *main* texture. Every prefixed or suffixed variations are automatically included depending on the module's [asset generator](./Asset-Generation#built-in-asset-generator-presets).
+Similarly, for items with multiple textures, the model ID only need to refers to the *main* texture. Every prefixed or suffixed variations are automatically included depending on the module's [asset generator](./AssetGen-Presets).
 Notably:
 - For trims and equipments textures, the model ID must not include the `<layer>` (usually `humanoid` or `humanoid_leggings`). See also: [Equippable Armors](./Equipped-Armor).
 - For items such as bows and tridents, the model ID must not include `_pulling`, `_in_hand`, etc.

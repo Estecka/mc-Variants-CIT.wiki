@@ -34,7 +34,7 @@ The detailed list of options for a module is listed [here](./Module-Configuratio
 
 - **`item`** is the affected item types. It can be an array containing multiple item types.
 
-- **`assetGen`** tells the module how to generate JSON models for your textures. Typical values are `item_model/generated` for regular items, and `item_model/handheld` for tools. More advanced items like bows, tridents, etc, have their own setting; you will find the full list [here](./Asset-Generation#built-in-asset-generator-presets).
+- **`assetGen`** tells the module how to generate JSON models for your textures. Typical values are `item_model/generated` for regular items, and `item_model/handheld` for tools. More advanced items like bows, tridents, etc, have their own setting; you will find the full list [here](./AssetGen-Presets).
 
 
 ## Adding Variants

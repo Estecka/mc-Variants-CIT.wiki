@@ -20,5 +20,6 @@
 - [Item Properties](./Item-Properties)
 - [Transforms](./Transforms)
 - [Asset Generation](./Asset-Generation)
+- [AssetGen Presets](./AssetGen-Presets)
 
 ### [Deprecated Features](./Deprecated_Features)

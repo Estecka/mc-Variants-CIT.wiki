@@ -83,6 +83,11 @@ This module will only look for exact match. Use [`component_treshold`](#module-c
 
 ### Parameters:
 - All fields from [Item Properties](./Item-Properties).
+- **`namespace`**: _Optional String, defaults to `"minecraft"`._
+  The namespace that will contain all the models. 
+  This both restrict what models the module can accept, and affects how the variant ID is computed.  
+  If omitted, the module will collect models from all namespaces, and interprete the data extracted from item as the complete variant ID.  
+  If specified, the module will only collect models from the given namespace, and the data extracted from the item will be treated as only the path for the variant ID.
 
 ### Example:
 ```json
@@ -105,6 +110,12 @@ A step up from `component_data`, that can combine multiple pieces of data from m
 - **`format`**: *Mandatory, string*. The format of the variant ID. The string can contain variables formatted as `${name}`, which will be substitued with the data extracted from the components. Variable names can contain any character in `[a-zA-Z0-9_]`, but may not start with a number.
 - **`variables`**: *Mandatory, Maps variable names to [Item Properties](./Item-Properties)*. Indicates where and how to get the data for each variable in the format.
 - **`transform`**: *Optional,* A chain of transform that will be applied to the formatted string.
+- **`namespace`**: _Optional String, defaults to `"minecraft"`._
+  The namespace that will contain all the models. 
+  This both restrict what models the module can accept, and affects how the variant ID is computed.  
+  If omitted, the module will collect models from all namespaces, and the `format` string will be treated as the complete variant ID.  
+  If specified, the module will only collect models from the given namespace, and the `format` string will be treated as only the path for the variant ID.
+
 
 ### Example:
 This behaves similarly to the [`trim`](./Module-Types#module-trim) module type, but can handle multiple item types at once, without mixing their respective CITs:
@@ -148,13 +159,10 @@ Corresponding texture/baked model id: `minecraft:item/trimmed_netherite_sword/se
 Pulls a single piece of numeric data from a given component, and uses that data as the variant ID. Floating-point numbers are accepted, but are truncated to an integer.
 If no exact match exists, the module will fallback to either a lower or higher value model, as configured.
 
-Despite using a syntax that looks similar to `component_data`, this module does not support Item Properties, Expect, Transforms etc. `nbtPath` and `componentType` are the only parameters they have in common.
-
 ### Parameters:
-- **`namespace`**: _Optional String, defaults to `"minecraft"`_
-The namespace that will contain all the models.
-- **`componentType`**: _Mandatory Identifier_. The component that the data will be pulled from.
-- **`nbtPath`**: _Optional String._ The location of the data within the component. If left unspecified, the component as a whole is used.
+- All fields from [Item Properties](./Item-Properties).
+- **`namespace`**: _Optional String, defaults to `"minecraft"`._
+  The namespace that will contain all the models.
 - **`modelRange`**: _Mandatory String._ Describes the set of models that can be used, relative to the value found on the item. Possible values are: `"strictly_equal"`, `"lesser_or_equal"`, `"greater_or_equal"`
 - **`scale`**, **`offset`**: _Optional floats, default to `1` and `0` respectively._ Applies an affine function to the data found on the item:  
   `variant_id = trunc((data * scale) + offset)`

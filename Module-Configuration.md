@@ -200,17 +200,17 @@ Special models are bound to variant IDs starting with `variants-cit:special/`. T
 The fields `assetGen` and `modelParent` are differently formated aliases for the same setting. You can only use one at the same time.
 
 ### Field: `assetGen`
-**Optional**, A single or an array of Asset Generators.
+**Optional**, A single identifier, or an array of Asset Generators.
 
-An asset generators can be either a [Custom Generator](./Asset-Generation#custom-asset-generators), or the identifier to a [Generator Preset](./Asset-Generation#built-in-asset-generator-presets).
-**Those identifiers default to the `variants-cit` namespace, instead of `minecraft`.**
-
+If an identiifer, this will refer to a [Generator Preset](./AssetGen-Presets).
 In most cases, the values you'll want to use are:
 - `item_model/generated` for basic items.
 - `item_model/handheld` for basic tools.
 - `equipment/humanoid` for basic 4-pieces armors.
 
 For items with animations, such as bows, see the complete list of presets linked above.
+
+If an array, this will be an array of custom [Asset Generators](./Asset-Generation#custom-asset-generators).
 
 ### Field: `modelParent`
 **Optional**, Identifier.
@@ -232,3 +232,5 @@ This is equivalent to the following, where `<modelParent>` is the value of this 
 	}
 ]
 ```
+
+This behaves like the `item_model/generated` or `item_model/handheld` presets, but lets you pick the parent you want for the baked models.

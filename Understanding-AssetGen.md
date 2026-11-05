@@ -102,7 +102,7 @@ For example, these two codes produce the same results:
 	"modelParent": "item/generated"
 }
 ```
-The difference between the two is what values they accept and what they do with it; `modelParent` can refer to any model in the game, whereas `assetGen` is limited to the list of [existing presets](./Asset-Generation#built-in-asset-generator-presets) or to generators you write yourself.
+The difference between the two is what values they accept and what they do with it; `modelParent` can refer to any model in the game, whereas `assetGen` is limited to the list of [existing presets](./AssetGen-Presets) or to generators you write yourself.
 
 ### Using custom JSON templates
 > [!NOTE]

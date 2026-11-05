@@ -99,7 +99,7 @@ Module types that do support thresholds are: [`component_threshold`](./Module-Ty
 
 ### Q: Weapons/tools in the player's hand are held incorrectly, or do not have animations.
 Set the "`assetGen`" field of your module to the appropriate preset. Common tools use `item_model/handheld`. Items with animations have more specific presets such as `item_model/bow` or `item_model/trident`.
-See "[Built-in Asset Generator Presets](./Asset-Generation#built-in-asset-generator-presets)" for the complete list of posssible values.
+See "[Built-in Asset Generator Presets](./AssetGen-Presets)" for the complete list of posssible values.
 
 For items with no animation, you can also use the simpler "[`modelParent`](./Module-Configuration#field-modelparent)" field instead of "`assetGen`".
 

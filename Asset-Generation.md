@@ -4,7 +4,7 @@ Vanilla minecraft allows changing an item's model through components (`item_mode
 Older versions of Variants-CIT did this through the [`modelParent`](./Module-Configuration#field-modelparent) option. The newer [`assetGen`](./Module-Configuration#asset-generation) option is a more powerful alternative to this.
 
 
-This page describes how the generation process works, and hwow you may use it to automatically generate custom assets. For common use cases, some [presets](#built-in-asset-generator-presets) already exists.
+This page describes how the generation process works, and how you may use it to automatically generate custom assets. For common use cases, some [presets](./AssetGen-Presets) already exists.
 
 ### Index
 - [Baking generated asset](#baking-generated-assets) (Mod incompatibility workaround)
@@ -36,168 +36,7 @@ Modpack makers can include the baked resource pack directly into their modpacks.
 ![Resource Pack Menu Order](./baked_pack.jpg)
 
 # Built-In Asset Generator Presets
-Presets are the easy way to change an item's texture by providing only textures. Just set your module's `assetGen` option to one of the values below.
-
-```json
-{
-	"type": "...",
-	"modelPrefix": "...",
-	"assetGen": "item_model/generated"
-}
-```
-
-### Preset: `item_model/generated`
-Creates basic models and item states for a simple item with no animation. Most items will use this option.
-This is equivalent to the old-school option `"modelParent":"item/generated"`.
-
-### Preset: `item_model/handheld`
-Creates basic models and item states for a simple tool with no animation.
-This is equivalent to the old-school option `"modelParent":"item/handheld"`.
-
-### Preset: `item_model/handheld_rod`
-Creates basic models and item states for a rod-like item with no animation. (stick, blaze rods,..)
-This is equivalent to the old-school option `"modelParent":"item/handheld_rod"`.
-
-### Preset: `item_model/player_head`
-Creates basic models and item states for head-like items. This is equivalent to the old-school option `"modelParent":"variants-cit:item/player_head"`.
-
-The expected texture for this model is 64x64 pixels, and is formatted like a player skin:
-
-![bbhead.png](./bbhead.png)
-
-### Preset: `item_model/bow`
-Creates models and items states with the same structure as the vanilla bow.
-This expects additional textures or baked models with the following suffixes:
-- `_pulling_0`
-- `_pulling_1`
-- `_pulling_2`
-
-### Preset: `item_model/crossbow`
-Creates models and items states with the same structure as the vanilla crossbow.
-This expects additional textures or baked models with the following suffixes:
-- `_arrow`
-- `_rocket`
-- `_pulling_0`
-- `_pulling_1`
-- `_pulling_2`
-
-### Preset: `item_model/fishing_rod`
-Creates models and items states with the same structure as the vanilla fishing rod.
-This expects additional textures or baked models with the following suffixes:
-- `_cast`
-
-### Preset: `item_model/goat_horn`
-Creates models and items states similar to the vanilla goat horn.
-
-No additional texture needs be provided for the tooting animation.
-Custom tooting models can be provided with a `_tooting` suffix. Do note that this a **SUFFIX**, unlike the vanilla goat horn which uses `tooting_` as a *prefix*.
-
-### Preset: `item_model/spear`
-**This preset is only supported on MC 1.21.11 and onward.**
-
-Creates models and items states similar to the vanilla spear.
-This expects additional textures suffixed with:
-- `_in_hand`.
-
-
-### Preset: `item_model/shield_no_pattern`
-Creates models and items states similar to the vanilla shield.
-**Banner patterns are not supported at this time.**
-
-No additional texture needs be provided for the blocking animation.
-Custom blocking models can be provided with a `_blocking` suffix.
-
-Generated models have the same shape as the vanilla shield, and expected a similarly formatted texture. **Unlike vanilla, textures must be located somehwere down `textures/item/`** (like for any other non-shield item preset).
-
-### Preset: `item_model/trident`
-Creates models and items states similar to the vanilla trident.
-
-This expects additional textures suffixed with:
-- `_in_hand`
-
-or additional baked models suffixed with:
-- `_in_hand`
-- `_throwing`
-
-The auto-generated `_throwing` model will use the `_in_hand` texture.
-
-Generated models will have the same shape as the vanilla trident, and expect a similarly formatted texture.
-**Unlike vanilla, the `_in_hand` texture must be located in the same folder as the GUI textures** (like for any other non-trident preset).
-
-### Preset: `item_model/trident_gui_only`
-Creates item models for a trident, but only replace the inventory texture. The in-hand model will use the vanilla model and texture.
-
-### Preset: `equipment/humanoid`
-Creates two-layers equipment models for humanoid armors.
-This expects textures for the following layers:
-- `humanoid/`
-- `humanoid_leggings/`
-- `humanoid_baby/` **(MC 26.1+)**
-
-### Preset: `equipment/elytra`
-Creates single-layer equipment models for an elytra. The elytra will use the player's cape texture if any.
-This expects textures for the following layers:
-- `wings/`
-
-### Preset: `equipment/wolf`
-Creates equipment models for wolf armor.
-
-This expects textures for the following layers:
-- `wolf_body/`
-
-### Preset: `equipment/horse`
-Creates equipment models for horse armors and saddles.
-
-This expects textures for the following layers:
-- `horse_armor/`
-- `horse_saddle/`
-- `skeleton_horse_saddle/`
-- `zombie_horse_saddle/`
-
-### Preset: `equipment/llama`
-Creates equipment models for carpets.
-
-This expects textures for the following layers:
-- `llama_body/`
-
-### Preset: `equipment/nautilus`
-**This is preset is only supported on MC 1.21.11 and onward.**
-
-Creates equipment models for nautilus armors and saddles.
-This expects textures for the following layers:
-- `nautilus_body/`
-- `nautilus_saddle/`
-
-### Preset: `equipment/ghast`
-**This is preset is only supported on MC 1.21.6 and onward.**
-
-Creates equipment models for happy ghast harnesses.
-This expects textures for the following layers:
-- `happy_ghast_body/`
-
-### Preset: `equipment/saddle`
-**This is preset is only supported on MC 1.21.5 and onward.**
-
-Creates equipment models for a saddle which supports all animals.
-This expects textures for the following layers:
-- `camel_saddle/`
-- `donkey_saddle/`
-- `horse_saddle/`
-- `mule_saddle/`
-- `pig_saddle/`
-- `skeleton_horse_saddle/`
-- `strider_saddle/`
-- `zombie_horse_saddle/`
-- `nautilus_saddle/` **(MC 1.21.11+)**
-- `camel_husk_saddle/` **(MC 1.21.11+)**
-
-Providing all layers is not strictly required, however the generated json model still expects them all, and thus will show a missing texture if equipped to the wrong animal.
-
-### Preset: `trim_pattern/humanoid`
-Creates trim models for humanoid armors.
-This expects textures for the following layers:
-- `humanoid/`
-- `humanoid_leggings/`
+> **Section moved to its own page: [AssetGen Presets](./AssetGen-Presets)**
 
 # Custom Asset Generators
 ## Pipeline
@@ -206,7 +45,8 @@ At the modules' level:
 
 2. All generators attempt to generate new assets from the given input. If multiple generators end up creating assets with the same name, the firstmost generator in the array takes priority.
 
-3. If multiple modules attempt to generate the same assets, the module with the most specific `modelPrefix` will take priority. If the prefixes have the same size, it is undefined which module takes priority.
+3. If multiple modules attempt to generate the same assets, the module with the most specific `modelPrefix` will take priority. Modules without a `modelPrefix` have maximum priority.
+If the prefixes have the same size, it is undefined which module takes priority.
 
 4. The generated assets are added to a virtual resource pack. This pack is located at the bottom of the stack, so generators can never overwrite already existing assets.
 You can use the command `/variants-cit assetGen peek` check the content of any asset in this pack.
@@ -234,9 +74,9 @@ Variable `${names}` can contain any character in `[a-zA-Z0-9_]`, but can never s
 
 Some variables are automatically generated by the mod, and are available to all templates. By convention, they use `SCREAMING_SNAKE_CASE`. Some built-in templates still contain variables in `camelCase`, which must be defined in the generators using those templates.
 
-#### Auto-generated variables:
+#### Auto-generated variables: (See [Pass](#field-pass))
 - **`${NAMESPACE}`** :  
-  The namespace being worked with. All variables mentionned below use this namespace.
+  The namespace being worked with. All identifiers below use this namespace.
 
 - **`${INPUT_PATH}`**, **`${INPUT_ID}`** :  
   The path and full identifier of the asset that triggered the generator.
@@ -247,23 +87,119 @@ Some variables are automatically generated by the mod, and are available to all 
 - **`${RADICAL_PATH}`**, **`${RADICAL_ID}`** :  
   The path and full identifier of the output's master asset. (See [Radical](#field-radicalpath))
 
-## Custom Presets
-Generator presets can be added in `variants-cit/assetgen_presets/`, and then referenced from multiple modules. Generators stored here won't do anything until they are referenced from at least one module.
 
-**Creating a preset is not a requirement to use custom generators.** Generators can instead be defined directly inside the `assetGen` field of a module.
+## Generator Schema
+Generators are always declared as part of an array of objects.
 
-Unlike the `assetGen` field, presets must always be declared inside an array, and cannot contain references to other presets.
+Individual generators can be of several types described below. The most important one is the [Templated](#generator-type-template) generator, on which everything depends on. Other types are just shorthands for templated generators.
 
+All generator types take an optional `filter` field, which restricts what assets this generator is allowed to create. For example, if a module handles item variants that need different animations from each other:
 
-## Schema
-The simplest possible generator only needs to define the asset types it works with, and the template to use :
+Example:
 ```json
-{
-	"pass": "models_from_textures",
-	"template": "models/item/generated"
+"assetGen": [
+	{
+		"filter": { "path": ".*_(sword|axe)" },
+		"modelParent": "item/handheld"
+	},
+	{
+		"filter": { "path": ".*_bow" },
+		"preset": "item_model/bow"
+	}
+]
+```
+Generators are already restricted to producing only assets that their module can use, so there is no need to write a filter specifically to exclude assets outside the scope of your module.
+The filter is tested against the identifier of the generator's [output](#field-outputpath) files, or if specified, their [radical](#field-radicalpath).
+
+### Filter Schema
+```jsonc
+"filter": {
+	"namespace": "my-namespace", // Literal
+	"path": ".*_(sword|axe)" // Regex
 }
 ```
-Below is a more complete generator. This extract from the `item_model/trident` preset looks for `_in_hand` textures, and generate `_throwing` baked models who use that texture :
+```jsonc
+"filter": {
+	"namespace": { "whitelist": ["namespace_1", "namespace_2"] }, // Transform
+	"path": { "regex": ".*_(sword|axe)" } // Transform
+}
+```
+
+Filters take two fields, `namespace` and `path`, which are independently tested against the corresponding part of the `output`/`radical`.
+Both fields are optional.
+
+Each field can be either:
+- A literal namespace or path, which the identifier must match exactly.
+- A regex pattern.
+- A [transform chain](./Transforms), that is tested against the identifier without modifying it.
+
+
+
+## Generator Type: Group
+A shorthand for applying the same filter to multiple generators at once.
+```json
+"assetGen": [
+	{
+		"assetGen": []
+	}
+]
+```
+The field `assetGen` behave the same as the encompassing array.
+
+## Generator Type: Preset
+Includes the generators defined in an [AssetGen Preset](./AssetGen-Presets).
+
+Presets cannot contain references to other presets. This generator type can only be used directly from inside a module.
+```json
+"assetGen": [
+	{
+		"preset": "item_model/generated"
+	}
+]
+```
+
+## Generator Type: Model-Parent
+Behaves the same as the `modelParent` field at the root of a module.
+This generates single-layer baked models with the given parent, and item states with no animations.
+```json
+"assetGen": [
+	{
+		"modelParent": "item/generated"
+	}
+]
+```
+
+The above is a shorthand for the following templated generator:
+```json
+"assetGen": [
+	{
+		"pass": "models_from_textures",
+		"template": "models/parent",
+		"variables": {
+			"modelParent": "item/generated"
+		}
+	},
+	{
+		"pass": "items_from_models",
+		"template": "items/stateless"
+	}
+]
+```
+
+## Generator Type: Templated
+The very fundation of asset generation. All other generator types depend on this one down the line.
+Each generator looks the existence of assets of one type, and create a similarly named assets of a different type.
+
+The simplest possible generator only needs to define the asset types it works with, and the template to use to create the new asset :
+```json
+"assetGen": [
+	{
+		"pass": "models_from_textures",
+		"template": "models/item/generated"
+	}
+]
+```
+Below is a more complete generator. This extract from the `item_model/trident` preset looks for `_in_hand` textures, and generate `_throwing` baked models which use that texture :
 ```json
 {
 	"pass": "models_from_textures",
@@ -317,18 +253,14 @@ This only represent a portion of the output file's path. (See: [Pass](#field-pas
 ### Field: `radicalPath`
 **Optional** Regex Substitution String, defaults to the value of `outputPath`.
 
-The path of the identifier of the core/master asset that controls the ouput asset. I.e, the item states or equipment model that control a texture or a baked model.
+The path of the identifier of the core/master asset that controls the ouput asset. I.e, the item states or equipment model that controls a texture or a baked model.
 A generator's output will be discarded if its radical cannot be collected by the module.
 
-This allows the generator to create "branching" assets whose IDs differ slightly from the root asset. This is particularly relevant to the `models_from_texture` pass, when generating assets with suffixes, such as `_pulling`, `_blocking`, etc.
+This allows the generator to create "branching" assets whose IDs differ slightly from the root asset. This is only relevant to the `models_from_texture` pass, when generating models with suffixes, such as `_pulling`, `_blocking`, etc.
 
-Examples of scenarios where having a radical is important : 
-- **You are generating assets for a special or a fallback model.**  
-  With `"fallback":"xyz"`, the generator would normally refuse to create a model called `xyz_pulling`, unless the radical ties it back to `xyz`.
-- **You are using a module type with a very strict syntax on model names.** (`enchantment_vector`, `component_threshold`, etc)  
-  The `durability` module only accept models whose variant IDs are valid numbers. Its generator would normally refuse to create a variant model called `50_pulling`, even if it matches the model prefix, unless the radical ties it back to the `50` variant.
+For example, if you use a module with a very strict syntax on model names, such as `component_threshold`, the module will only accept models whose variant IDs represent a number. Its generator would normally be unable to create a model called `50_pulling`, even if it matches the model prefix, unless the radical ties it back to the `50` variant.
 
-"Radical" here is to be understood as "linguistic root", because it is obtained by removing some suffix from the output path. The radical can be thought of as having the same role as a "variant ID", except it can also be used to designate fallback and special models.
+"Radical" here is to be understood as "linguistic root", because it is obtained by removing some suffix from the output path.
 
 ### Field: `template`
 **Mandatory**, namespaced identifier.

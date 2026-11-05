@@ -163,4 +163,4 @@ If possible, try testing your models and item states in pure-vanilla minecraft, 
 Check that you are using the correct `assetGen` option:
 - Use `item_model/generated` for regular items.
 - Use `item_model/handheld` for basic tools and weapons.
-- For any other item, check the list of [builtin assetGen presets](./Asset-Generation#built-in-asset-generator-presets) to find the one matching your item.
+- For any other item, check the list of [builtin assetGen presets](./AssetGen-Presets) to find the one matching your item.

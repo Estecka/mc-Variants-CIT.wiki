@@ -112,79 +112,22 @@ Your intent here might be to have one module use textures ending in "`_sword`", 
 ### Namespacing your assets
 Modules can collect assets across multiple packs, so if your Model Prefix sounds too generic, it can still potentially cause the same kind of conflicts with someone else's pack. Using some sort of namespace (something named after you or your project) is the surest way to avoid this.
 
-The simplest way to do this is to add your namespace at the beginning of the models pathes:
+Several module types take a `namespace` parameter. This will restrict what namespace `modelPrefix` is allowed to collect, and force the module to only compute variant IDs that use that namespace:
+
 ```jsonc
-"modelPrefix": "my-namsespace/weapons/"
+"type": "component_data",
+"parameters": {
+	"namespace": "my-namespace",
+	"...": "..."
+}
 ```
-Although this is *technically speaking* not a namespace, it achieves the same effect and will work everywhere.
 
+***Not all modules accept that parameter.*** Double-check in the [module list](./Module-Types) which ones do.
 
-Using a *real* namespace can be more complicated and varies with the module type:
-
-<details>
-<summary>Namespaceing with <code>component_threshold</code>, <code>item_count</code>, <code>durability</code>, <code>enchantment_vector</code>... </summary>
-
-> Those particular modules are based on non-namespaced data, so hey have a simple `namespace` parameter that both restrict what models they will accept, and sets the namespace of their variant-ID:
-> ```jsonc
-> "type": "item_count",
-> "parameters": {
-> 	"namespace": "my-namespace"
-> }
-> ```
-</details>
-
-
-<details>
-<summary>Namespaceing with <code>component_data</code></summary>
-
-> This module is originally intended to suport Variant IDs from multiple namespaces at once.
->
-> To restrict it to only one, use `modelNamespace` to limit what `modelPrefix` is allowed to collect, and use `get_identifier` to change how the variant ID is computed. You can use `sanitize_path` instead of plain `sanitize` to ensure the input isn't already namespaced.
-> 
-> ```jsonc
-> {
-> 	"modelPrefix": "...",
-> 	"modelNamespace": "my-namespace",
-> 
-> 	"type": "component_data",
-> 	"parameters": {
-> 		"componentType": "custom_name",
-> 		"transform": [
-> 			{
-> 				"function": "sanitize_path"
-> 			},
-> 			{
-> 				"function": "get_identifier",
-> 				"defaultNamespace": "my-namespace"
-> 			}
-> 		]
-> 	}
-> }
-> ```
-</details>
-
-
-<details>
-<summary>Namespaceing with <code>component_format</code></summary>
-
-> This module is originally intended to suport Variant IDs from multiple namespaces at once.
->
-> To restrict it to only one, use `modelNamespace` to limit what `modelPrefix` is allowed to collect, and add your namespace directly to the `format`.
-> ```jsonc
-> {
-> 	"modelPrefix": "...",
-> 	"modelNamespace": "my-namespace",
-> 
-> 	"type": "component_format",
-> 	"parameters": {
-> 		"format": "my-namespace:${etc}",
-> 		"variables": {
-> 			"etc": { ... }
-> 		}
-> 	}
-> }
-> ```
-</details>
+Alternatively, you can prefix all you model pathes with what would be your namespace. This is *strictly speaking* not a namespace, but it achieves a similar effect, and will work with every module type :
+```jsonc
+"modelPrefix": "my-namespace/weapons/"
+```
 
 ## Manipulating names with `component_data`
 Although the module type `custom_name` is easy to set up, it is also very limited in what it can do. I recommend switching to `component_data` in almost all cases.

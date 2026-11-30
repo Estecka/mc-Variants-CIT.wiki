@@ -68,7 +68,7 @@ Templates are a type of resources used as the basis for every auto-generated ass
 
 Custom templates can be provided under `variants-cit/templates/`. For now only JSON files are gathered, but this may be extended to other file extensions in the future.
 To serve as examples, you can find all built-in templates here:  
-[assets/variants-cit/variants-cit/templates/](https://github.com/Estecka/mc-Variants-CIT/tree/HEAD/src/main/resources/assets/variants-cit/variants-cit/templates)
+[assets/variants-cit/variants-cit/templates/](https://github.com/Estecka/mc-Variants-CIT/tree/26.3/src/main/resources/assets/variants-cit/variants-cit/templates)
 
 Variable `${names}` can contain any character in `[a-zA-Z0-9_]`, but can never start with a number. They must always be surrounded by curly braces.
 
@@ -216,7 +216,7 @@ Below is a more complete generator. This extract from the `item_model/trident` p
 ```
 
 For more examples, you can find the other built-in presets here:
-[assets/variants-cit/variants-cit/assetgen_presets/](https://github.com/Estecka/mc-Variants-CIT/tree/HEAD/src/main/resources/assets/variants-cit/variants-cit/assetgen_presets)
+[assets/variants-cit/variants-cit/assetgen_presets/](https://github.com/Estecka/mc-Variants-CIT/tree/26.3/src/main/resources/assets/variants-cit/variants-cit/assetgen_presets)
 
 ### Field: `pass`
 **Mandatory**, String.

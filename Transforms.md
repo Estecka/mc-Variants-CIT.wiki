@@ -46,6 +46,7 @@ Individual transforms are formatted like this:
 	"function": "transform_type",
 	"optional": true,
 	"fallback": "fallback_value",
+	"logLabel": "label",
 	"...": "..."
 }
 ```
@@ -81,6 +82,12 @@ If this is set to true, this transform can never fail. When it would do so, it w
 
 If this is set, this transform can never fail. When it would do so, it will instead return the given value.
 This option overrides `optional`.
+
+### Field: `logLabel`
+**Optional**, string
+
+Used for debugging. If set, when using the [`walkthrough`](./Troubbleshooting#command-walkthrough) command, this transform will print its output in the walkthrough result, prefixed with the given label.
+
 
 ## Notable data types
 Transforms can technically output any data type but those are the most relevant ones.
@@ -168,9 +175,9 @@ When possible, most data types will automatically be converted to other types wh
 ## Transform: `log`
 **Accepted input:** Any
 
-When using the [`walkthrough`](./Troubbleshooting#command-walkthrough) command, this will print its input in the walkthrough result. This can be used for debugging complex assemblages of transforms.
+The passes its input through unmodified, and prints its input in the feedback of the [Walkthrough](./Troubbleshooting#command-walkthrough) command.
 
-The input is passed through unmodified.
+This is the legacy version of the [`logLabel`](#field-loglabel) option available to all transforms. Unlike `logLabel` however, this will not print anything if the input is null.
 
 ### Schema
 ```json

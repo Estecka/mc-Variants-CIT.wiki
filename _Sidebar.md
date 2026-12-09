@@ -18,6 +18,7 @@
 - [Module Types](./Module-Types)
 - [Preconditions](./Precondition%20Cheat-Sheet)
 - [Item Properties](./Item-Properties)
+- [Item-State Properties](./Item-State-Extensions)
 - [Transforms](./Transforms)
 - [Asset Generation](./Asset-Generation)
 - [AssetGen Presets](./AssetGen-Presets)

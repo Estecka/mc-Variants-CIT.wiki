@@ -28,6 +28,7 @@ Different transforms accept and produce different data types, usually strings or
 	- [`blacklist`](#transform-whitelist--blacklist), [`whitelist`](#transform-whitelist--blacklist)
 	- [`equals`](#transform-equals)
 	- [`greater_than`](#transform-smaller_than-smaller_or_equals-greater_than-greater_or_equal), [`greater_or_equals`](#transform-smaller_than-smaller_or_equals-greater_than-greater_or_equal)
+	- [`parse_<number>`](#transform-parse_int-parse_float-parse_long-parse_double)
 	- [`smaller_than`](#transform-smaller_than-smaller_or_equals-greater_than-greater_or_equals), [`smaller_or_equals`](#transform-smaller_than-smaller_or_equals-greater_than-greater_or_equal)
 
 ## Schema
@@ -589,6 +590,14 @@ Fails if its input is not strictly equals to the given value. Returns its input 
 }
 ```
 > Specifying `"function":"equals"` is optional for this transform.
+
+## Transform: `parse_int`, `parse_float`, `parse_long`, `parse_double`
+**Accepted input:** String, Number
+
+Converts data to the corresponding number type. These transforms take no parameter.
+
+If the input is a string, it is parsed.  
+If the input is already a numbers, it is converted to the target number type.
 
 ## Transform: `smaller_than`, `smaller_or_equals`, `greater_than`, `greater_or_equals`
 **Accepted input:** Number
